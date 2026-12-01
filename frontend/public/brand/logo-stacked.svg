@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="GoToDev Art">
+  <defs>
+    <mask id="art-cut-s">
+      <rect width="64" height="64" fill="#fff"/>
+      <line x1="-3" y1="67" x2="67" y2="-3" stroke="#000" stroke-width="7"/>
+      <rect x="11" y="9" width="10" height="10" transform="rotate(45 16 14)" fill="#000"/>
+      <rect x="43" y="45" width="10" height="10" transform="rotate(45 48 50)" fill="#000"/>
+    </mask>
+  </defs>
+  <g transform="translate(78 26)">
+    <g mask="url(#art-cut-s)">
+      <path d="M4 4H60L4 60Z" fill="#171717"/>
+      <path d="M60 4V60H4Z" fill="#2439C9"/>
+    </g>
+  </g>
+  <text x="110" y="142" text-anchor="middle" font-family="'Clash Display', 'Helvetica Neue', sans-serif" font-size="62" font-weight="600" letter-spacing="-2.5" fill="#171717">art/</text>
+  <text x="110" y="166" text-anchor="middle" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10" letter-spacing="4.2" fill="#626262">GOTODEV</text>
+</svg>

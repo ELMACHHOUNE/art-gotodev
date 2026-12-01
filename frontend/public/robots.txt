@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /character-lab
+
+Sitemap: https://art.gotodev.ma/sitemap.xml

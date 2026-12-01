@@ -1,0 +1,75 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2439C9',
+        'primary-hover': '#1B2BA8',
+        background: '#F4F2ED',
+        surface: '#FFFFFF',
+        ink: '#171717',
+        secondary: '#626262',
+        line: '#DAD8D2',
+        muted: '#EAE8E2',
+        success: '#217A4B',
+        error: '#B42318',
+        warning: '#946200',
+      },
+      fontFamily: {
+        display: ['"Clash Display"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        body: ['"General Sans"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        arabic: ['Alexandria', '"General Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'Courier New', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['clamp(4.5rem, 11.5vw, 9.5rem)', { lineHeight: '0.86', letterSpacing: '-0.045em' }],
+        'display-lg': ['clamp(3.5rem, 8.5vw, 7rem)', { lineHeight: '0.9', letterSpacing: '-0.04em' }],
+        'display-md': ['clamp(2.75rem, 6vw, 5rem)', { lineHeight: '0.94', letterSpacing: '-0.035em' }],
+        h1: ['clamp(2.75rem, 5.5vw, 5.5rem)', { lineHeight: '0.96', letterSpacing: '-0.035em' }],
+        h2: ['clamp(2.25rem, 4.2vw, 4rem)', { lineHeight: '1.0', letterSpacing: '-0.03em' }],
+        h3: ['clamp(1.5rem, 2.4vw, 2rem)', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        body: ['clamp(0.9375rem, 1.05vw, 1.0625rem)', { lineHeight: '1.65' }],
+        ui: ['0.875rem', { lineHeight: '1.5' }],
+        'ui-sm': ['0.8125rem', { lineHeight: '1.45' }],
+        label: ['0.6875rem', { lineHeight: '1.3', letterSpacing: '0.14em' }],
+        'label-lg': ['0.75rem', { lineHeight: '1.3', letterSpacing: '0.16em' }],
+      },
+      maxWidth: {
+        container: '1600px',
+        content: '1440px',
+        measure: '62ch',
+      },
+      spacing: {
+        18: '4.5rem',
+        22: '5.5rem',
+        30: '7.5rem',
+        34: '8.5rem',
+        42: '10.5rem',
+      },
+      borderRadius: {
+        none: '0',
+        xs: '2px',
+        sm: '4px',
+        md: '6px',
+        lg: '8px',
+      },
+      screens: {
+        xs: '390px',
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1440px',
+        '3xl': '1920px',
+      },
+      transitionTimingFunction: {
+        editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      boxShadow: {
+        float: '0 18px 50px -24px rgba(23, 23, 23, 0.35)',
+      },
+    },
+  },
+  plugins: [],
+}

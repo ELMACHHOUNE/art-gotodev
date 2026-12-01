@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Zellige geometry study">
+  <rect width="800" height="1000" fill="#F4F2ED"/>
+  <defs>
+    <pattern id="zellige" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M50 2 L98 50 L50 98 L2 50 Z" fill="none" stroke="#2439C9" stroke-width="1.4" opacity="0.55"/>
+      <path d="M2 2 L98 98 M98 2 L2 98" stroke="#2439C9" stroke-width="0.8" opacity="0.22"/>
+      <circle cx="50" cy="50" r="2.6" fill="#2439C9" opacity="0.55"/>
+    </pattern>
+    <clipPath id="zellige-panel">
+      <rect x="90" y="140" width="620" height="720"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="1000" fill="url(#zellige)"/>
+  <rect x="600" y="0" width="200" height="1000" fill="#171717"/>
+  <rect x="90" y="140" width="620" height="720" fill="#F4F2ED"/>
+  <g clip-path="url(#zellige-panel)">
+    <rect x="90" y="140" width="620" height="720" fill="url(#zellige)"/>
+    <g transform="translate(400 500)">
+      <rect x="-230" y="-230" width="460" height="460" transform="rotate(45)" fill="#2439C9"/>
+      <rect x="-170" y="-170" width="340" height="340" transform="rotate(45)" fill="#F4F2ED"/>
+      <rect x="-110" y="-110" width="220" height="220" transform="rotate(45)" fill="#171717"/>
+      <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)" fill="#2439C9"/>
+      <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)" fill="#F4F2ED"/>
+    </g>
+  </g>
+  <rect x="90" y="140" width="620" height="720" fill="none" stroke="#171717" stroke-width="3"/>
+  <line x1="90" y1="905" x2="710" y2="905" stroke="#171717" stroke-width="2"/>
+  <text x="90" y="950" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="16" letter-spacing="4" fill="#171717">ZELLIGE / MODULAR STUDY</text>
+  <text x="90" y="975" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="16" letter-spacing="4" fill="#626262">GOTODEV ART — 01</text>
+</svg>

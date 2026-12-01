@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Atlas landscape composition">
+  <rect width="800" height="1000" fill="#F4F2ED"/>
+  <rect x="0" y="0" width="800" height="560" fill="#EAE8E2"/>
+  <circle cx="610" cy="180" r="86" fill="#C2452D"/>
+  <path d="M0 640 L180 420 L320 560 L470 340 L640 560 L800 430 V1000 H0 Z" fill="#2439C9"/>
+  <path d="M0 720 L160 560 L300 700 L470 520 L650 720 L800 610 V1000 H0 Z" fill="#1B2BA8"/>
+  <path d="M0 820 L190 680 L360 820 L540 660 L720 830 L800 760 V1000 H0 Z" fill="#171717"/>
+  <path d="M0 900 L220 800 L420 900 L610 800 L800 890 V1000 H0 Z" fill="#B06A3B"/>
+  <path d="M0 960 L260 910 L520 960 L800 920 V1000 H0 Z" fill="#D8C7A8"/>
+  <line x1="60" y1="300" x2="300" y2="300" stroke="#171717" stroke-width="2"/>
+  <line x1="60" y1="320" x2="200" y2="320" stroke="#2439C9" stroke-width="2"/>
+  <rect x="60" y="880" width="14" height="14" fill="#F4F2ED"/>
+  <text x="60" y="940" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="16" letter-spacing="4" fill="#F4F2ED">ATLAS / LAYERED HORIZON</text>
+  <text x="60" y="965" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="16" letter-spacing="4" fill="#D8C7A8">GOTODEV ART — 04</text>
+</svg>

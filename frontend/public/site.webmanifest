@@ -1,0 +1,17 @@
+{
+  "name": "GoToDev Art",
+  "short_name": "Art",
+  "description": "A different kind of canvas. Creative technology studio by GoToDev.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F2ED",
+  "theme_color": "#F4F2ED",
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
