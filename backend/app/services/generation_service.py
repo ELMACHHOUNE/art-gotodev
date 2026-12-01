@@ -171,6 +171,8 @@ async def process_generation(
             ]
             images: list[tuple[Image.Image, str]] = []
             per_view: list[dict] = []
+            provider_name = provider.name
+            model = provider.model
             for view, label in views:
                 prompt = build_prompt(
                     style,
@@ -195,14 +197,20 @@ async def process_generation(
                 with Image.open(io.BytesIO(result.image_bytes)) as opened:
                     opened.load()
                     images.append((opened.copy(), label))
+                if len(per_view) == 0:
+                    provider_name = result.provider
+                    model = result.model
                 per_view.append(
-                    {"view": view, "duration_ms": result.duration_ms, "model": result.model}
+                    {
+                        "view": view,
+                        "duration_ms": result.duration_ms,
+                        "provider": result.provider,
+                        "model": result.model,
+                    }
                 )
             sheet = pipeline.compose_contact_sheet(images)
             data = pipeline.encode_image(sheet, "PNG")
             width, height, image_format = sheet.width, sheet.height, "PNG"
-            provider_name = provider.name
-            model = provider.model
             metadata = {"contact_sheet": True, "views": [view for view, _ in views], "per_view": per_view}
         else:
             view = payload.character.view if payload.mode == "character" else None

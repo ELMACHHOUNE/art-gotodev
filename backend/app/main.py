@@ -56,7 +56,10 @@ async def lifespan(app: FastAPI):
         )
     if provider.name == "studio-local":
         logger.warning(
-            "Gemini is not active. Set GEMINI_API_KEY and AI_PROVIDER=gemini for full semantic generation."
+            "No hosted image provider is active. Set KIE_API_KEY and AI_PROVIDER=kie, "
+            "OPENAI_API_KEY and AI_PROVIDER=openai, OPENROUTER_API_KEY and AI_PROVIDER=openrouter, "
+            "META_API_KEY and AI_PROVIDER=meta, or GEMINI_API_KEY and AI_PROVIDER=gemini "
+            "for full semantic generation."
         )
 
     try:

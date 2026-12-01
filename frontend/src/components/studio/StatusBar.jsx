@@ -14,7 +14,18 @@ export function StatusBar({ current, source, meta }) {
   const { t } = useI18n()
   const status = current?.status || (source ? 'ready' : null)
   const result = current?.result
-  const provider = current?.provider === 'gemini' ? t('studio.providerGemini') : t('studio.providerLocal')
+  const provider =
+    current?.provider === 'meta'
+      ? t('studio.providerMeta')
+      : current?.provider === 'gemini'
+        ? t('studio.providerGemini')
+        : current?.provider === 'openrouter'
+          ? t('studio.providerOpenRouter')
+          : current?.provider === 'openai'
+            ? t('studio.providerOpenAI')
+            : current?.provider === 'kie'
+              ? t('studio.providerKie')
+              : t('studio.providerLocal')
   const model = current?.model || meta?.model || '—'
 
   return (

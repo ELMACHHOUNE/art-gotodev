@@ -127,7 +127,19 @@ export function ArtworkViewer({
               <MetaRow label={t('gallery.model')} value={item.model} />
               <MetaRow
                 label={t('studio.statusLabel')}
-                value={item.provider === 'gemini' ? t('studio.providerGemini') : t('studio.providerLocal')}
+                value={
+                  item.provider === 'meta'
+                    ? t('studio.providerMeta')
+                    : item.provider === 'gemini'
+                      ? t('studio.providerGemini')
+                      : item.provider === 'openrouter'
+                        ? t('studio.providerOpenRouter')
+                        : item.provider === 'openai'
+                          ? t('studio.providerOpenAI')
+                          : item.provider === 'kie'
+                            ? t('studio.providerKie')
+                            : t('studio.providerLocal')
+                }
               />
               <MetaRow
                 label={t('studio.duration')}

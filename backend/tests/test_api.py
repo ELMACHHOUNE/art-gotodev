@@ -22,6 +22,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
     monkeypatch.setenv("MONGODB_URI", "")
     monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setenv("META_API_KEY", "")
     monkeypatch.setenv("AI_PROVIDER", "studio")
     get_settings.cache_clear()
 

@@ -27,13 +27,25 @@ export function LabControls({
   meta,
 }) {
   const { t } = useI18n()
+  const providerKey =
+    meta?.provider === 'meta'
+      ? 'studio.providerMeta'
+      : meta?.provider === 'gemini'
+        ? 'studio.providerGemini'
+        : meta?.provider === 'openrouter'
+          ? 'studio.providerOpenRouter'
+          : meta?.provider === 'openai'
+            ? 'studio.providerOpenAI'
+            : meta?.provider === 'kie'
+              ? 'studio.providerKie'
+              : 'studio.providerLocal'
 
   return (
     <div className="flex min-h-full flex-col p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="label-mono">{t('lab.workspace')}</p>
         <Badge variant={meta?.ai_configured ? 'primary' : 'outline'}>
-          {meta?.ai_configured ? t('studio.providerGemini') : t('studio.providerLocal')}
+          {t(providerKey)}
         </Badge>
       </div>
 

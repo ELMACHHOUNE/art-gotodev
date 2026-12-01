@@ -4,10 +4,11 @@
 **Primary tagline:** A Different Kind of Canvas.  
 **Secondary tagline:** Human Imagination. Machine Intelligence.
 
-GoToDev Art is a multilingual creative technology platform for turning portrait images into original artistic characters and visual studies. It combines an editorial React interface with a FastAPI backend, session-based media ownership, optional MongoDB persistence, and two image-processing providers:
+GoToDev Art is a multilingual creative technology platform for turning portrait images into original artistic characters and visual studies. It combines an editorial React interface with a FastAPI backend, session-based media ownership, optional MongoDB persistence, and multiple image-processing providers:
 
-- **Gemini image generation** for semantic, prompt-guided artwork.
-- **A deterministic local Pillow/OpenCV pipeline** for offline stylistic previews.
+- **KIE.ai Seedream** image-to-image generation for anime, 3D, clay, watercolour, and the other studio styles.
+- **OpenAI, OpenRouter, Meta, and Gemini** hosted providers for semantic, prompt-guided artwork.
+- **A deterministic local Pillow/OpenCV pipeline** for offline stylistic previews and automatic fallback.
 
 Official domain: **https://art.gotodev.ma**  
 Repository: **[github.com/ELMACHHOUNE/art-gotodev](https://github.com/ELMACHHOUNE/art-gotodev)**  
@@ -149,7 +150,9 @@ Locally hosted custom WOFF2 assets provide Clash Display and General Sans typogr
 
 ### AI providers
 
-- Google Gemini image model configured as `gemini-2.5-flash-image` by default
+- KIE.ai Seedream image-to-image configured as `seedream/5-flash-image-to-image` by default
+- Optional OpenAI, OpenRouter, Meta, and Gemini image providers
+- Automatic local fallback when a hosted provider fails or has no credits
 - Local studio provider (`art-studio-local-v1`) built from Pillow and OpenCV
 
 ---
@@ -322,7 +325,18 @@ Configuration is loaded by `backend/app/config.py` from `backend/.env`.
 | `APP_ENV`                     | `development`            | Environment name; production enables secure cookies                                 |
 | `MONGODB_URI`                 | empty                    | Standard MongoDB connection string                                                  |
 | `MONGODB_DATABASE`            | `gotodev_art`            | MongoDB database name                                                               |
-| `AI_PROVIDER`                 | `gemini`                 | Provider mode: `gemini`, `studio`, or `local`                                       |
+| `AI_PROVIDER`                 | `kie`                    | Provider mode: `kie`, `openai`, `openrouter`, `meta`, `gemini`, `studio`, or `local` |
+| `AI_FALLBACK_LOCAL`           | `true`                   | Fall back to the local pipeline when the hosted provider fails                       |
+| `KIE_API_KEY`                 | empty                    | KIE.ai API key                                                                      |
+| `KIE_BASE_URL`                | `https://api.kie.ai`     | KIE task API base URL                                                               |
+| `KIE_UPLOAD_URL`              | `https://kieai.redpandaai.co` | KIE temporary file-upload service                                              |
+| `KIE_IMAGE_MODEL`             | `seedream/5-flash-image-to-image` | KIE image-to-image model                                                   |
+| `KIE_IMAGE_SIZE`              | `2K`                     | Seedream output size: `1K`, `1.5K`, or `2K`                                          |
+| `KIE_POLL_INTERVAL_SECONDS`   | `3`                      | Polling interval while a KIE task is generating                                      |
+| `KIE_TIMEOUT_SECONDS`         | `360`                    | Maximum wait for a KIE task                                                         |
+| `OPENAI_API_KEY`              | empty                    | OpenAI API key                                                                      |
+| `OPENROUTER_API_KEY`          | empty                    | OpenRouter API key                                                                  |
+| `META_API_KEY`                | empty                    | Meta Model API key                                                                  |
 | `GEMINI_API_KEY`              | empty                    | Google Gemini API key                                                               |
 | `GEMINI_IMAGE_MODEL`          | `gemini-2.5-flash-image` | Gemini image model                                                                  |
 | `STORAGE_DIR`                 | `./storage`              | Upload/output storage directory, resolved relative to the backend working directory |
@@ -336,7 +350,7 @@ Configuration is loaded by `backend/app/config.py` from `backend/.env`.
 
 When `MONGODB_URI` is empty or cannot be reached, the backend automatically uses an in-memory repository. Memory data and sessions disappear when the process restarts.
 
-Keep `GEMINI_API_KEY` private. Do not commit real credentials or `backend/.env`.
+Keep `KIE_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `META_API_KEY`, and `GEMINI_API_KEY` private. Do not commit real credentials or `backend/.env`.
 
 ---
 
@@ -386,6 +400,25 @@ The production bundle is written to `frontend/dist`.
 ---
 
 ## Image Providers
+
+### KIE.ai provider
+
+Set this in `backend/.env`:
+
+```env
+AI_PROVIDER=kie
+KIE_API_KEY=your-api-key
+KIE_IMAGE_MODEL=seedream/5-flash-image-to-image
+KIE_IMAGE_SIZE=2K
+```
+
+The KIE provider uploads the source portrait to KIE's temporary file service, creates a Seedream image-to-image task, polls the task until it completes, downloads the result, and normalizes it to the requested aspect ratio. Seedream does not support `4:5` directly, so the provider generates `3:4` and the local pipeline crops the result to `4:5`.
+
+The default model handles all seven studio styles, including Anime, 3D Character, Clay Animation, Graphic Novel, Digital Illustration, Watercolour, and Moroccan Heritage.
+
+### Automatic local fallback
+
+When `AI_FALLBACK_LOCAL=true`, a hosted-provider failure or credit error returns a deterministic local result instead of failing the request. The generation record still reports the local provider and includes fallback metadata.
 
 ### Gemini provider
 

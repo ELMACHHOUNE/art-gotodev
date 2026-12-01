@@ -71,8 +71,37 @@ export function MetaProvider({ children }) {
       online,
       refresh,
       maxUploadSizeMb: meta?.max_upload_size_mb || 10,
-      providerLabel: meta?.provider === 'gemini' ? 'Gemini' : 'Local pipeline',
+      providerLabel:
+        meta?.provider === 'gemini'
+          ? 'Gemini'
+          : meta?.provider === 'meta'
+            ? 'Meta Muse'
+            : meta?.provider === 'openrouter'
+              ? 'OpenRouter'
+              : meta?.provider === 'openai'
+                ? 'OpenAI'
+                : meta?.provider === 'kie'
+                  ? 'KIE Seedream'
+                  : 'Local pipeline',
+      providerLabelKey:
+        meta?.provider === 'gemini'
+          ? 'studio.providerGemini'
+          : meta?.provider === 'meta'
+            ? 'studio.providerMeta'
+            : meta?.provider === 'openrouter'
+              ? 'studio.providerOpenRouter'
+              : meta?.provider === 'openai'
+                ? 'studio.providerOpenAI'
+                : meta?.provider === 'kie'
+                  ? 'studio.providerKie'
+                  : 'studio.providerLocal',
       isGemini: meta?.provider === 'gemini',
+      isHosted:
+        meta?.provider === 'gemini' ||
+        meta?.provider === 'meta' ||
+        meta?.provider === 'openrouter' ||
+        meta?.provider === 'openai' ||
+        meta?.provider === 'kie',
     }),
     [meta, styles, categories, health, loading, online, refresh],
   )

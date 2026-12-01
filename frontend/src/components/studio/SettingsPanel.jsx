@@ -32,6 +32,18 @@ export function SettingsPanel({
   onShowShortcuts,
 }) {
   const { t } = useI18n()
+  const providerKey =
+    meta?.provider === 'meta'
+      ? 'studio.providerMeta'
+      : meta?.provider === 'gemini'
+        ? 'studio.providerGemini'
+        : meta?.provider === 'openrouter'
+          ? 'studio.providerOpenRouter'
+          : meta?.provider === 'openai'
+            ? 'studio.providerOpenAI'
+            : meta?.provider === 'kie'
+              ? 'studio.providerKie'
+              : 'studio.providerLocal'
 
   const aspectOptions = ASPECT_OPTIONS.map((option) => ({
     value: option.value,
@@ -49,7 +61,7 @@ export function SettingsPanel({
         <p className="label-mono">{t('studio.settings')}</p>
         <div className="flex items-center gap-1.5">
           <Badge variant={meta?.ai_configured ? 'primary' : 'outline'}>
-            {meta?.ai_configured ? t('studio.providerGemini') : t('studio.providerLocal')}
+            {t(providerKey)}
           </Badge>
           <button
             type="button"
