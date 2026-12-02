@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import uuid
 from pathlib import Path
 
@@ -26,7 +27,12 @@ class StorageService:
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
-        self.base_dir = settings.storage_path
+        base_dir_env = os.getenv("STORAGE_DIR")
+        if base_dir_env:
+            self.base_dir = Path(base_dir_env)
+        else:
+            # Vercel sandbox: /var/task is read‑only, use /tmp instead
+            self.base_dir = Path("/tmp/golettev-art")
         self.uploads_dir = self.base_dir / "uploads"
         self.outputs_dir = self.base_dir / "outputs"
 
